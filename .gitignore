@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
+openapi.json
+swagger.json
+api.md

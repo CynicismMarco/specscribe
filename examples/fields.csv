@@ -1,0 +1,10 @@
+resource,column,type,required,description
+orders,order_id,integer,false,Order identifier
+orders,customer_id,integer,false,Customer identifier
+orders,status,string,false,Order status
+orders,amount,number,false,Order amount
+orders,created_at,datetime,false,Created timestamp
+customers,customer_id,integer,false,Customer identifier
+customers,customer_name,string,false,Customer name
+customers,email,string,false,Email address
+customers,country,string,false,Country code

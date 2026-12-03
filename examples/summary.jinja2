@@ -1,0 +1,5 @@
+# {{ spec.info.title }}
+
+{% for resource in spec.resources %}
+- {{ resource.method }} {{ resource.path }}
+{% endfor %}

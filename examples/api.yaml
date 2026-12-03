@@ -1,0 +1,71 @@
+info:
+  title: Orders API
+  version: 1.0.0
+  description: Example API used by the SpecScribe documentation.
+servers:
+  - url: https://api.example.com
+    description: Production
+base_path: /api/v1
+tags:
+  - name: orders
+    description: Order operations
+  - name: customers
+    description: Customer operations
+pagination:
+  style: page
+  default_size: 20
+  max_size: 200
+resources:
+  - name: list_orders
+    path: /orders
+    summary: List orders
+    description: Return orders with optional filters and pagination.
+    tag: orders
+    pagination: true
+    parameters:
+      - name: status
+        location: query
+        type: string
+        required: false
+        description: Filter by order status.
+      - name: customer_id
+        location: query
+        type: integer
+        required: false
+        description: Filter by customer identifier.
+    responses:
+      - status_code: 200
+        description: OK
+      - status_code: 400
+        description: Bad request
+      - status_code: 500
+        description: Internal server error
+  - name: get_order
+    path: /orders/{order_id}
+    summary: Get one order
+    tag: orders
+    parameters:
+      - name: order_id
+        location: path
+        type: integer
+        required: true
+        description: Order identifier.
+    responses:
+      - status_code: 200
+        description: OK
+      - status_code: 404
+        description: Not found
+  - name: list_customers
+    path: /customers
+    summary: List customers
+    tag: customers
+    pagination: true
+    parameters:
+      - name: country
+        location: query
+        type: string
+        required: false
+        description: Filter by country code.
+    responses:
+      - status_code: 200
+        description: OK
